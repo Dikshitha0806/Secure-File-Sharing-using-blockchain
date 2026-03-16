@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure File Sharing - Register</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        }
+
+        .register-container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            width: 380px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .register-container h2 {
+            margin-bottom: 10px;
+            color: #2c5364;
+        }
+
+        .register-container p {
+            font-size: 14px;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        .input-box {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-box label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .input-box input:focus {
+            border-color: #2c5364;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #2c5364;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            background: #203a43;
+        }
+
+        .secondary-btn {
+            background: #777;
+        }
+
+        .secondary-btn:hover {
+            background: #555;
+        }
+
+        .error {
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .footer-text {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <h2>🔐 Secure File Sharing</h2>
+    <p>Create your account</p>
+
+    <div class="input-box">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name">
+    </div>
+
+    <div class="input-box">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="input-box">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+    </div>
+
+    <div class="input-box">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password">
+    </div>
+
+    <button class="btn" onclick="register()">Register</button>
+    <button class="btn secondary-btn" onclick="goLogin()">Back to Login</button>
+    <button class="btn secondary-btn" onclick="goHome()">Home</button>
+
+    <div class="error" id="errorMsg"></div>
+
+    <div class="footer-text">
+        © 2026 Blockchain Security System
+    </div>
+</div>
+
+<script>
+function register() {
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let errorMsg = document.getElementById("errorMsg");
+
+    if (password !== confirmPassword) {
+        errorMsg.style.color = "red";
+        errorMsg.innerHTML = "Passwords do not match!";
+    } 
+    else if (password.length < 6) {
+        errorMsg.style.color = "red";
+        errorMsg.innerHTML = "Password must be at least 6 characters!";
+    } 
+    else {
+        errorMsg.style.color = "green";
+        errorMsg.innerHTML = "Registration Successful! (Demo)";
+    }
+}
+
+function goLogin(){
+    window.location.href = "login.html";
+}
+
+function goHome(){
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
+
+    

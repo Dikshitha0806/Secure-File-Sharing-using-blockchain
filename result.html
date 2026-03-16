@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>File Result</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:420px;
+text-align:center;
+}
+
+a{
+color:blue;
+word-break:break-all;
+}
+
+button{
+margin-top:20px;
+padding:10px;
+border:none;
+background:#2c5364;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📂 Uploaded File Links</h2>
+
+<p><b>Download Link</b></p>
+<p id="download"></p>
+
+<p><b>Share Link</b></p>
+<p id="share"></p>
+
+<button onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+const params=new URLSearchParams(window.location.search);
+const file=params.get("file");
+
+if(file){
+
+const link="http://localhost:5000/uploads/"+file;
+
+document.getElementById("download").innerHTML=
+'<a href="'+link+'" download>Download File</a>';
+
+document.getElementById("share").innerHTML=
+'<a href="'+link+'" target="_blank">'+link+'</a>';
+
+}else{
+
+document.getElementById("download").innerText="No file found";
+
+}
+
+function goBack(){
+window.location.href="upload.html";
+}
+
+</script>
+
+</body>
+</html>

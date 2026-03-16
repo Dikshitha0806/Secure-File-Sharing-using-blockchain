@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure File Sharing - Dashboard</title>
+
+    <script>
+        // Protect Dashboard
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            alert("Access Denied! Please login first.");
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .dashboard-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 450px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c5364;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: gray;
+            font-size: 14px;
+        }
+
+        input[type="file"] {
+            margin-top: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #2c5364;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #203a43;
+        }
+
+        .logout-btn {
+            background: #777;
+        }
+
+        .logout-btn:hover {
+            background: #555;
+        }
+
+        .hash-box {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 8px;
+            font-size: 12px;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+    <h2>📂 Dashboard</h2>
+    <p>Upload your file securely and generate blockchain hash</p>
+
+    <input type="file" id="fileInput">
+
+    <button class="btn" onclick="generateHash()">Generate File Hash</button>
+
+    <div class="hash-box" id="hashResult">
+        File hash will appear here...
+    </div>
+
+    <button class="btn logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+async function generateHash() {
+    const fileInput = document.getElementById("fileInput");
+    const resultBox = document.getElementById("hashResult");
+
+    if (fileInput.files.length === 0) {
+        alert("Please select a file first!");
+        return;
+    }
+
+    const file = fileInput.files[0];
+    const arrayBuffer = await file.arrayBuffer();
+    const hashBuffer = await crypto.subtle.digest("SHA-256", arrayBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+    resultBox.innerHTML = "🔗 SHA-256 Hash:<br><br>" + hashHex;
+}
+
+function logout() {
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

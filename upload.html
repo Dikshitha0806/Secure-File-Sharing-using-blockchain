@@ -1,0 +1,154 @@
+<!DOCTYPE html><html>
+<head>
+<title>Upload File - Secure File Sharing</title><style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+}
+
+.container{
+background:white;
+padding:35px;
+width:350px;
+border-radius:12px;
+box-shadow:0px 5px 20px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+h2{
+color:#2c5364;
+margin-bottom:10px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:12px;
+border:none;
+border-radius:6px;
+font-size:15px;
+cursor:pointer;
+}
+
+.upload{
+background:#2c5364;
+color:white;
+}
+
+.hash{
+background:#28a745;
+color:white;
+}
+
+.home{
+background:#ff7e5f;
+color:white;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+#msg{
+margin-top:10px;
+font-size:14px;
+}
+
+#hash{
+margin-top:10px;
+font-size:13px;
+word-break:break-all;
+color:#333;
+}
+
+</style></head><body><div class="container"><h2>📁 Upload File</h2><input type="file" id="file"><button class="upload" onclick="uploadFile()">Upload File</button>
+
+<button class="hash" onclick="showHash()">Generate Hash Value</button>
+
+<button class="home"
+ onclick="goHome()">Home</button>
+
+<button onclick="goNext()">Next</button>
+
+<p id="msg"></p>
+<p id="hash"></p></div><script>
+
+
+let generatedHash="";
+let fileLink="";
+
+
+async function uploadFile(){
+
+let file=document.getElementById("file").files[0];
+
+if(!file){
+document.getElementById("msg").innerHTML="Please select a file";
+return;
+}
+
+let formData=new FormData();
+formData.append("file",file);
+
+try{
+
+const response=await fetch("http://localhost:5000/upload",{
+method:"POST",
+body:formData
+});
+
+const data=await response.json();
+
+generatedHash=data.hash;
+fileLink=data.link;
+localStorage.setItem("uploadedFile", data.filename);
+
+document.getElementById("msg").style.color="green";
+document.getElementById("msg").innerHTML=data.message;
+
+
+}catch(error){
+
+document.getElementById("msg").style.color="red";
+document.getElementById("msg").innerHTML="Upload failed";
+
+}
+
+}
+
+function showHash(){
+
+if(generatedHash===""){
+document.getElementById("hash").innerHTML="Upload file first to generate hash.";
+return;
+}
+
+document.getElementById("hash").innerHTML=
+"Generated SHA-256 Hash:<br>"+generatedHash;
+
+}
+
+function goHome(){
+window.location.href="index.html";
+}
+
+function goNext(){
+window.location.href="result.html";
+}
+
+</script></body>
+</html>

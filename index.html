@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure File Sharing Using Blockchain</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1f4037, #99f2c8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 12px;
+            width: 450px;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            background-color: #00c6ff;
+            color: white;
+        }
+
+        .register-btn {
+            background-color: #ff7e5f;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Secure File Sharing</h1>
+    <h3>Using Blockchain Technology</h3>
+
+    <p>
+        A secure and tamper-proof file sharing system that uses 
+        blockchain technology to ensure data integrity, transparency, 
+        and authenticity of uploaded files.
+    </p>
+
+    <button class="login-btn" onclick="goToLogin()">Login</button>
+    <button class="register-btn" onclick="goToRegister()">Register</button>
+</div>
+
+<script>
+    function goToLogin() {
+        window.location.href = "login.html";
+    }
+
+    function goToRegister() {
+        window.location.href = "register.html";
+    }
+</script>
+
+</body>
+</html>
